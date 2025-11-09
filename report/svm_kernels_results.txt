@@ -1,0 +1,5 @@
+SVM Kernel Comparison Results
+=============================
+linear    : 0.967
+rbf       : 1.000
+poly      : 0.967

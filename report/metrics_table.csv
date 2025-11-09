@@ -1,0 +1,3 @@
+Model,Accuracy,F1-score,Precision,Recall
+SVM,1.0,1.0,1.0,1.0
+Random Forest,1.0,1.0,1.0,1.0

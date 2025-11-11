@@ -1,8 +1,7 @@
 # src/main.py
 import os
 import pandas as pd
-import numpy as np
-from sklearn.datasets import load_iris
+from sklearn.datasets import load_wine
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
@@ -19,10 +18,10 @@ REPORT_DIR = os.path.join(BASE_DIR, "..", "report")
 os.makedirs(REPORT_DIR, exist_ok=True)
 
 # --- 1. Загрузка данных ---
-data = load_iris(as_frame=True)
+data = load_wine(as_frame=True)
 df = data.frame
 
-print("🔹 Загружен датасет Iris:")
+print("🔹 Загружен датасет Wine:")
 print(df.head())
 
 # --- 2. Предобработка ---
@@ -33,12 +32,12 @@ scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
 X_train, X_test, y_train, y_test = train_test_split(
-    X_scaled, y, test_size=0.2, random_state=42
+    X_scaled, y, test_size=0.2, random_state=42, stratify=y
 )
 
 # --- 3. Обучение моделей ---
 models = {
-    "SVM": SVC(),
+    "SVM (RBF kernel)": SVC(kernel="rbf", random_state=42),
     "Random Forest": RandomForestClassifier(random_state=42)
 }
 
@@ -66,7 +65,7 @@ for name, model in models.items():
         cm,
         annot=True,
         fmt="d",
-        cmap="Blues",
+        cmap="Purples",
         xticklabels=data.target_names,
         yticklabels=data.target_names
     )
@@ -75,7 +74,7 @@ for name, model in models.items():
     plt.ylabel("True")
 
     # Сохранение графика
-    filename = f"confusion_matrix_{name.lower().replace(' ', '_')}.png"
+    filename = f"confusion_matrix_{name.lower().replace(' ', '_').replace('(', '').replace(')', '')}.png"
     filepath = os.path.join(REPORT_DIR, filename)
     plt.savefig(filepath, dpi=300, bbox_inches="tight")
     plt.close()

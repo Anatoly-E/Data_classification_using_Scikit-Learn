@@ -1,13 +1,13 @@
 # src/scaling_comparison.py
 import os
-from sklearn.datasets import load_iris
+from sklearn.datasets import load_wine
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, MinMaxScaler
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score
 
 # --- Загрузка данных ---
-data = load_iris(as_frame=True)
+data = load_wine(as_frame=True)
 X = data.data
 y = data.target
 
